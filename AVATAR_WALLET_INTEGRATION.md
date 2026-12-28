@@ -93,7 +93,7 @@ Modify `SolanaContractDeploy` to:
 ### Authentication Endpoint
 ```
 POST /api/avatar/authenticate
-Body: { "username": "OASIS_ADMIN", "password": "Uppermall1!" }
+Body: { "username": "OASIS_ADMIN", "password": "<SITE_AVATAR_PASSWORD>" }
 Response: { result: { jwtToken, avatarId, providerWallets: { SolanaOASIS: [...] } } }
 ```
 

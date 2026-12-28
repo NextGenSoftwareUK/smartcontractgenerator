@@ -8,7 +8,7 @@ set -e
 # Configuration
 API_URL="${OASIS_API_URL:-http://api.oasisweb4.com}"
 USERNAME="OASIS_ADMIN"
-PASSWORD="Uppermall1!"
+PASSWORD="${SITE_AVATAR_PASSWORD:?Set SITE_AVATAR_PASSWORD}"
 
 echo "🔐 Authenticating OASIS_ADMIN avatar..."
 echo "API URL: $API_URL"

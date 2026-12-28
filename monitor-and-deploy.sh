@@ -10,7 +10,7 @@ mkdir -p "$TEMP_DIR"
 echo "🔐 Authenticating..."
 AUTH=$(curl -s -X POST "$OASIS_API_URL/api/avatar/authenticate" \
   -H "Content-Type: application/json" \
-  -d '{"username":"OASIS_ADMIN","password":"Uppermall1!"}')
+  -d '{"username":"OASIS_ADMIN","password":"'"${SITE_AVATAR_PASSWORD:?Set SITE_AVATAR_PASSWORD}"'"}')
 
 TOKEN=$(echo "$AUTH" | jq -r '.result.jwtToken // .result.result.jwtToken // empty')
 WALLET_ADDRESS=$(echo "$AUTH" | jq -r '.result.result.providerWallets.SolanaOASIS[0].walletAddress // empty')

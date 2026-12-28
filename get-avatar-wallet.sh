@@ -3,7 +3,7 @@
 
 API_URL="http://api.oasisweb4.com"
 USERNAME="OASIS_ADMIN"
-PASSWORD="Uppermall1!"
+PASSWORD="${SITE_AVATAR_PASSWORD:?Set SITE_AVATAR_PASSWORD}"
 
 echo "🔐 Authenticating OASIS_ADMIN..."
 AUTH_RESPONSE=$(curl -s -X POST "$API_URL/api/avatar/authenticate" \

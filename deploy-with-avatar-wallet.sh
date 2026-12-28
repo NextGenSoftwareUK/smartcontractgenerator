@@ -19,7 +19,7 @@ echo ""
 echo "🔐 Step 1: Authenticating OASIS_ADMIN avatar..."
 AUTH_RESPONSE=$(curl -s -X POST "$OASIS_API_URL/api/avatar/authenticate" \
   -H "Content-Type: application/json" \
-  -d '{"username":"OASIS_ADMIN","password":"Uppermall1!"}')
+  -d '{"username":"OASIS_ADMIN","password":"'"${SITE_AVATAR_PASSWORD:?Set SITE_AVATAR_PASSWORD}"'"}')
 
 TOKEN=$(echo "$AUTH_RESPONSE" | jq -r '.result.jwtToken // .result.result.jwtToken // empty')
 AVATAR_ID=$(echo "$AUTH_RESPONSE" | jq -r '.result.avatarId // .result.result.avatarId // empty')
