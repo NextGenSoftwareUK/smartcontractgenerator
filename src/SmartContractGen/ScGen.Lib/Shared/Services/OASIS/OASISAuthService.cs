@@ -18,6 +18,8 @@ public class OASISAuthService : IOASISAuthService
         _httpClient = httpClient;
         _logger = logger;
         _options = options.Value;
+        if (string.IsNullOrWhiteSpace(_options.ApiUrl))
+            throw new InvalidOperationException("Set OASIS:ApiUrl to the WEB4 address for this deployment.");
         _httpClient.BaseAddress = new Uri(_options.ApiUrl);
         _httpClient.Timeout = TimeSpan.FromSeconds(30);
     }
@@ -154,6 +156,7 @@ public class OASISAuthService : IOASISAuthService
 
 public class OASISOptions
 {
-    public string ApiUrl { get; set; } = "http://api.oasisweb4.com";
+    // No default, so a dev or self-hosted copy never reaches live. Set OASIS:ApiUrl.
+    public string ApiUrl { get; set; } = "";
 }
 
